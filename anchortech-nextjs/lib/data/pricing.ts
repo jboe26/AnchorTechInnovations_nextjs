@@ -12,9 +12,9 @@ export type PricingTier = {
 export const tiers: PricingTier[] = [
   {
     title: "Anchor Foundation",
-    price: "$795",
+    price: "$596.25",
+    priceNote: "was $795 · 25% off through Dec 31",
     cadence: "one-time",
-    priceNote: "or split over up to 12 months",
     subtitle: "For those getting started",
     description:
       "A clean, intentional website that gives you a solid, editable foundation online, built on the platform that fits you best.",
@@ -24,13 +24,14 @@ export const tiers: PricingTier[] = [
       "Starter SEO setup",
       "1-month support + training",
       "Platform-flexible (WordPress, Squarespace, Wix, Shopify)",
+        "First year of AnchorCare free ($429 value)",
     ],
   },
   {
     title: "Anchor Growth",
-    price: "$1,995",
+    price: "$1,496.25",
+    priceNote: "was $1,995 · 25% off through Dec 31",
     cadence: "one-time",
-    priceNote: "or split over up to 12 months",
     badge: "Most chosen",
     subtitle: "For those strengthening their identity",
     description:
@@ -43,13 +44,14 @@ export const tiers: PricingTier[] = [
       "2-month support + training",
       "Platform-flexible",
       "Google Business Profile setup included",
+        "First year of AnchorCare free ($429 value)",
     ],
   },
   {
     title: "Anchor Elevate",
-    price: "$2,995",
+    price: "$2,246.25",
+    priceNote: "was $2,995 · 25% off through Dec 31",
     cadence: "one-time",
-    priceNote: "or split over up to 12 months",
     subtitle: "For those stepping into their full potential",
     description:
       "A fully customized website with strategic structure, marketing tools, and analytics to support real growth.",
@@ -61,13 +63,14 @@ export const tiers: PricingTier[] = [
       "Analytics dashboard + insights",
       "4-month support included",
       "Platform-flexible",
+        "First year of AnchorCare free ($429 value)",
     ],
   },
   {
     title: "Custom Quote",
     price: "Contact for more",
     cadence: "",
-    subtitle: "A range after a short call, at $45 an hour",
+    subtitle: "Priced after a short call. Work billed at $45 an hour.",
     description:
       "For work bigger than a package: multi location businesses, large online stores, and organizations with many pages or integrations. Deposit up front, work in phases, written sign off at each phase.",
     features: ["Pay by phase, or split over up to 12 months"],
