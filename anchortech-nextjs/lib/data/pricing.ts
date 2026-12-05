@@ -14,7 +14,7 @@ export const tiers: PricingTier[] = [
     title: "Anchor Foundation",
     price: "$596.25",
     priceNote: "was $795 · 25% off through Dec 31",
-    cadence: "one-ti
+    cadence: "one-time",
     subtitle: "For those getting started",
     description:
       "A clean, intentional website that gives you a solid, editable foundation online, built on the platform that fits you best.",
@@ -31,7 +31,7 @@ export const tiers: PricingTier[] = [
     title: "Anchor Growth",
     price: "$1,496.25",
     priceNote: "was $1,995 · 25% off through Dec 31",
-    cadence: "one-ti
+    cadence: "one-time",
     badge: "Most chosen",
     subtitle: "For those strengthening their identity",
     description:
@@ -51,7 +51,7 @@ export const tiers: PricingTier[] = [
     title: "Anchor Elevate",
     price: "$2,246.25",
     priceNote: "was $2,995 · 25% off through Dec 31",
-    cadence: "one-ti
+    cadence: "one-time",
     subtitle: "For those stepping into their full potential",
     description:
       "A fully customized website with strategic structure, marketing tools, and analytics to support real growth.",
