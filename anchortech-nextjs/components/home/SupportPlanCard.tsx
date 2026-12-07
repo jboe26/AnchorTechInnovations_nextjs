@@ -8,6 +8,7 @@ export default function SupportPlanCard({
   name,
   price,
   cadence,
+  priceNote,
   yearlyNote,
   theme,
   tagline,
@@ -48,6 +49,15 @@ export default function SupportPlanCard({
           {cadence}
         </span>
       </p>
+      {priceNote && (
+      <p
+        className={`mt-1 text-xs font-semibold ${
+          isDark ? "text-accent-on-dark" : "text-text/70"
+        }`}
+        >      
+        {priceNote}
+      </p>
+      )}
       {yearlyNote && (
         <p
           className={`mt-1 text-xs ${
