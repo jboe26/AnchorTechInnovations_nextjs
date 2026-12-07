@@ -85,6 +85,7 @@ export type SupportPlan = {
   name: string;
   price: string;
   cadence: string;
+  priceNote?: string;
   yearlyNote?: string;
   theme: "light" | "dark";
   tagline: string;
@@ -136,9 +137,10 @@ export const supportPlans: SupportPlan[] = [
   {
     id: "alliance",
     name: "Anchor Alliance",
-    price: "$399",
+    price: "$299.25",
     cadence: "/mo",
-    yearlyNote: "$3,493/year if billed annually",
+    priceNote: "was $399 · 25% off your first year through Feb 1",
+    yearlyNote: "$2,619.75 for your first year if billed annually (was $3,493)",
     theme: "dark",
     tagline: "For long-term partnership and ongoing support",
     description:
