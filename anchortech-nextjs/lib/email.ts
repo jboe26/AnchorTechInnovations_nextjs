@@ -84,6 +84,8 @@ export async function sendClassConfirmationEmail({
   directions,
   paid,
   priceLabel,
+  seatsConfirmed,
+  capacity,
 }: {
   to: string;
   name: string;
@@ -96,6 +98,8 @@ export async function sendClassConfirmationEmail({
   directions: string;
   paid: boolean;
   priceLabel: string;
+  seatsConfirmed?: number;
+  capacity?: number;
 }) {
   const where = `${venue}${room ? `, ${room}` : ""}\n${address}`;
   const moneyLine = paid
@@ -122,16 +126,59 @@ Josh Boepple · AnchorTech Innovations
 joshboepple@anchortech.org · (803) 331-0716 · anchortech.org/classes`,
   });
 
+  const seatText =
+    seatsConfirmed !== undefined && capacity !== undefined
+      ? ` · ${seatsConfirmed} of ${capacity} seats`
+      : "";
   await resend.emails.send({
     from: "AnchorTech Innovations <joshboepple@anchortech.org>",
     to: "joshboepple@anchortech.org",
     replyTo: to,
-    subject: `Class registration: ${classTitle} (${paid ? "paid" : "free"})`,
+    subject: `Class registration: ${classTitle} (${paid ? "paid" : "free"})${seatText}`,
     text: `New registration for ${classTitle} on ${dateLabel} at ${venue}.
 
 Name: ${name}
 Email: ${to}
-Type: ${paid ? `Paid (${priceLabel} via Stripe)` : "Free first class"}`,
+Type: ${paid ? `Paid (${priceLabel} via Stripe)` : "Free first class"}${
+      seatsConfirmed !== undefined && capacity !== undefined
+        ? `\nSeats confirmed: ${seatsConfirmed} of ${capacity}`
+        : ""
+    }`,
+  });
+}
+
+export async function sendClassPendingNoticeEmail({
+  name,
+  email,
+  classTitle,
+  dateLabel,
+  venue,
+  priceLabel,
+  seatsConfirmed,
+  capacity,
+}: {
+  name: string;
+  email: string;
+  classTitle: string;
+  dateLabel: string;
+  venue: string;
+  priceLabel: string;
+  seatsConfirmed: number;
+  capacity: number;
+}) {
+  await resend.emails.send({
+    from: "AnchorTech Innovations <joshboepple@anchortech.org>",
+    to: "joshboepple@anchortech.org",
+    replyTo: email,
+    subject: `Class registration, payment pending: ${classTitle} · ${seatsConfirmed} of ${capacity} seats`,
+    text: `Someone registered for ${classTitle} on ${dateLabel} at ${venue} but has not paid yet.
+
+Name: ${name}
+Email: ${email}
+Owes: ${priceLabel} (their seat counts once they pay)
+Seats confirmed so far: ${seatsConfirmed} of ${capacity}
+
+They get one reminder email after 24 hours if the payment is still open.`,
   });
 }
 
