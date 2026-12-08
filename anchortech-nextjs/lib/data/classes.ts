@@ -75,7 +75,27 @@ export type ScheduledClass = {
 };
 
 // Booked classes, soonest first. Empty until the first partner schedules.
-export const scheduledClasses: ScheduledClass[] = [];
+export const scheduledClasses: ScheduledClass[] = [
+  {
+    slug: "your-phone-made-simple-belle-johnston",
+    title: "Your Phone, Made Simple",
+    description:
+      "The everyday things your phone can do that nobody showed you: settings, apps, photos, messages, and making it behave the way you want.",
+    learn: [
+      "The settings that matter, in plain language",
+      "Sending photos and messages without the struggle",
+      "Making text bigger and your phone easier to read",
+    ],
+    venue: "Belle Johnston Community Center",
+    address: "1000 Johnston Drive, Pineville, NC 28134",
+    dateISO: "2027-01-04",
+    dateLabel: "Monday, January 4, 2027",
+    timeLabel: "5:00 PM to 6:00 PM",
+    capacity: 20,
+    priceLabel: "$5",
+    paymentLink: "https://buy.stripe.com/cNifZjclzeqB3UT9yf2Ji0o",
+  },
+];
 
 export function getScheduledClass(slug: string) {
   return scheduledClasses.find((c) => c.slug === slug);
