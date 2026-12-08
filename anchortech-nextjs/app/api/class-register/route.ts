@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { sendClassConfirmationEmail } from "@/lib/email";
+import {
+  sendClassConfirmationEmail,
+  sendClassPendingNoticeEmail,
+} from "@/lib/email";
 import {
   getScheduledClass,
   directionsUrl,
@@ -131,6 +134,8 @@ export async function POST(request: NextRequest) {
         directions: directionsUrl(cls),
         paid: false,
         priceLabel: classPriceLabel(cls),
+        seatsConfirmed: (taken ?? 0) + 1,
+        capacity: cls.capacity,
       });
       await supabaseAdmin
         .from("class_registrations")
@@ -148,6 +153,21 @@ export async function POST(request: NextRequest) {
       { error: "Payment is not set up yet. Please email joshboepple@anchortech.org." },
       { status: 500 }
     );
+  }
+
+  try {
+    await sendClassPendingNoticeEmail({
+      name: name.trim(),
+      email: cleanEmail,
+      classTitle: cls.title,
+      dateLabel: cls.dateLabel,
+      venue: cls.venue,
+      priceLabel: classPriceLabel(cls),
+      seatsConfirmed: taken ?? 0,
+      capacity: cls.capacity,
+    });
+  } catch (err) {
+    console.error("Failed to send class pending notice email:", err);
   }
 
   const separator = paymentLink.includes("?") ? "&" : "?";
