@@ -83,6 +83,7 @@ export async function sendClassConfirmationEmail({
   address,
   directions,
   paid,
+  priceLabel,
 }: {
   to: string;
   name: string;
@@ -94,10 +95,11 @@ export async function sendClassConfirmationEmail({
   address: string;
   directions: string;
   paid: boolean;
+  priceLabel: string;
 }) {
   const where = `${venue}${room ? `, ${room}` : ""}\n${address}`;
   const moneyLine = paid
-    ? "Payment received: $15. Stripe emailed your receipt separately."
+    ? "Payment received: " + priceLabel + ". Stripe emailed your receipt separately."
     : "This class is free for you. Nothing to pay.";
   await resend.emails.send({
     from: "Josh Boepple <joshboepple@anchortech.org>",
@@ -129,7 +131,7 @@ joshboepple@anchortech.org · (803) 331-0716 · anchortech.org/classes`,
 
 Name: ${name}
 Email: ${to}
-Type: ${paid ? "Paid ($15 via Stripe)" : "Free first class"}`,
+Type: ${paid ? `Paid (${priceLabel} via Stripe)` : "Free first class"}`,
   });
 }
 
@@ -140,6 +142,7 @@ export async function sendClassPaymentReminderEmail({
   classWhen,
   classWhere,
   paymentUrl,
+  priceLabel,
 }: {
   to: string;
   name: string;
@@ -147,6 +150,7 @@ export async function sendClassPaymentReminderEmail({
   classWhen: string;
   classWhere: string;
   paymentUrl: string;
+  priceLabel: string;
 }) {
   await resend.emails.send({
     from: "Josh Boepple <joshboepple@anchortech.org>",
@@ -158,7 +162,7 @@ ${classTitle}
 ${classWhen}
 ${classWhere}
 
-The last step is the $15 payment, which takes about a minute:
+The last step is the ${priceLabel} payment, which takes about a minute:
 ${paymentUrl}
 
 If you decided not to come, no problem at all. Just ignore this email and I will release the seat.
