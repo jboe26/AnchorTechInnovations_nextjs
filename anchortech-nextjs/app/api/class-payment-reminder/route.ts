@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { sendClassPaymentReminderEmail } from "@/lib/email";
+import {
+  getScheduledClass,
+  classPaymentLink,
+  classPriceLabel,
+  CLASS_PRICE_LABEL,
+  DEFAULT_CLASS_PAYMENT_LINK,
+} from "@/lib/data/classes";
 
 // Sends one quiet reminder to people whose class registration is still
 // pending_payment a day later. Called daily by an external schedule with
@@ -15,21 +22,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const paymentLink = process.env.STRIPE_CLASS_PAYMENT_LINK;
-  if (!paymentLink) {
-    return NextResponse.json(
-      { error: "Payment link is not configured" },
-      { status: 500 }
-    );
-  }
-
+  const defaultPaymentLink = DEFAULT_CLASS_PAYMENT_LINK;
+  
   const cutoff = new Date(
     Date.now() - REMINDER_AFTER_HOURS * 60 * 60 * 1000
   ).toISOString();
 
   const { data: pending, error } = await supabaseAdmin
     .from("class_registrations")
-    .select("id, name, email, class_title, class_when, class_where")
+    .select("id, name, email, class_slug, class_title, class_when, class_where")
     .eq("status", "pending_payment")
     .is("reminder_sent_at", null)
     .lt("created_at", cutoff)
@@ -42,6 +43,9 @@ export async function POST(request: NextRequest) {
 
   let sent = 0;
   for (const reg of pending ?? []) {
+    const cls = reg.class_slug ? getScheduledClass(reg.class_slug) : undefined;
+    const paymentLink = (cls ? classPaymentLink(cls) : undefined) ?? defaultPaymentLink;
+    if (!paymentLink) continue;
     const separator = paymentLink.includes("?") ? "&" : "?";
     const paymentUrl =
       `${paymentLink}${separator}prefilled_email=${encodeURIComponent(reg.email)}` +
@@ -54,6 +58,7 @@ export async function POST(request: NextRequest) {
         classWhen: reg.class_when,
         classWhere: reg.class_where,
         paymentUrl,
+        priceLabel: cls ? classPriceLabel(cls) : CLASS_PRICE_LABEL,
       });
       await supabaseAdmin
         .from("class_registrations")
