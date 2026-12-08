@@ -67,6 +67,11 @@ export type ScheduledClass = {
   dateLabel: string;
   timeLabel: string;
   capacity: number;
+  // Per-center pricing overrides. Most classes use the standard rate
+  // and the shared payment link; a center with its own agreed price
+  // (Belle Johnston, $5) sets both fields on its class entries.
+  priceLabel?: string;
+  paymentLink?: string;
 };
 
 // Booked classes, soonest first. Empty until the first partner schedules.
@@ -81,7 +86,21 @@ export function directionsUrl(c: ScheduledClass) {
   return `https://www.google.com/maps/search/?api=1&query=${q}`;
 }
 
-// The one Stripe payment link used for every paid class registration.
-// Created once in Stripe; the register API adds the registrant's email
-// and registration id to it per signup.
-export const CLASS_PRICE_LABEL = "$15";
+// The standard class price and the shared Stripe payment link used for
+// paid registrations. The register API adds the registrant's email and
+// registration id to the link per signup. A class with its own price
+// (Belle Johnston, $5) sets priceLabel and paymentLink on its entry
+// instead. The old STRIPE_CLASS_PAYMENT_LINK env var is retired; the
+// link lives here now and the env var can be deleted in Netlify.
+export const CLASS_PRICE_LABEL = "$10";
+export const DEFAULT_CLASS_PAYMENT_LINK =
+  "https://buy.stripe.com/14A5kF5Xb4Q1gHF25N2Ji0n";
+
+export function classPriceLabel(cls: ScheduledClass) {
+  return cls.priceLabel ?? CLASS_PRICE_LABEL;
+}
+
+export function classPaymentLink(cls: ScheduledClass) {
+  return cls.paymentLink ?? DEFAULT_CLASS_PAYMENT_LINK;
+}
+
