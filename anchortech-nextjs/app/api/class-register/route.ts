@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { sendClassConfirmationEmail } from "@/lib/email";
-import { getScheduledClass, directionsUrl } from "@/lib/data/classes";
+import {
+  getScheduledClass,
+  directionsUrl,
+  classPriceLabel,
+  classPaymentLink,
+} from "@/lib/data/classes";
 
 const RATE_LIMIT_WINDOW_MINUTES = 2;
 
@@ -125,6 +130,7 @@ export async function POST(request: NextRequest) {
         address: cls.address,
         directions: directionsUrl(cls),
         paid: false,
+        priceLabel: classPriceLabel(cls),
       });
       await supabaseAdmin
         .from("class_registrations")
@@ -136,7 +142,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, outcome: "free" });
   }
 
-  const paymentLink = process.env.STRIPE_CLASS_PAYMENT_LINK;
+  const paymentLink = classPaymentLink(cls);
   if (!paymentLink) {
     return NextResponse.json(
       { error: "Payment is not set up yet. Please email joshboepple@anchortech.org." },
