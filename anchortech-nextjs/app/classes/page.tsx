@@ -107,23 +107,7 @@ export default function Classes() {
         </div>
       </section>
 
-      <Section id="glance" index={1} label="at a glance">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {glanceItems.map((item) => (
-            <div
-              key={item.big}
-              className="rounded-md border border-muted/30 bg-white p-6"
-            >
-              <p className="font-[family-name:var(--font-montserrat)] text-2xl font-extrabold tracking-tight text-text">
-                {item.big}
-              </p>
-              <p className="mt-2 leading-relaxed text-text/70">{item.small}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="upcoming" index={2} label="upcoming classes">
+      <Section id="upcoming" index={1} label="upcoming classes">
         <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight text-text">
           Upcoming classes
         </h2>
@@ -167,6 +151,22 @@ export default function Classes() {
             ))}
           </div>
         )}
+      </Section>
+      
+      <Section id="glance" index={2} label="at a glance">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {glanceItems.map((item) => (
+            <div
+              key={item.big}
+              className="rounded-md border border-muted/30 bg-white p-6"
+            >
+              <p className="font-[family-name:var(--font-montserrat)] text-2xl font-extrabold tracking-tight text-text">
+                {item.big}
+              </p>
+              <p className="mt-2 leading-relaxed text-text/70">{item.small}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Section id="how" index={3} label="how a class runs" bg="dark">
