@@ -63,6 +63,11 @@ export async function POST(request: NextRequest) {
 
           if (updatedRegistration) {
             const cls = getScheduledClass(registration.class_slug);
+            const { count: seatsConfirmed } = await supabaseAdmin
+              .from("class_registrations")
+              .select("id", { count: "exact", head: true })
+              .eq("class_slug", registration.class_slug)
+              .in("status", ["confirmed_free", "paid"]);
             try {
               await sendClassConfirmationEmail({
                 to: registration.email,
@@ -76,6 +81,8 @@ export async function POST(request: NextRequest) {
                 directions: cls ? directionsUrl(cls) : "https://anchortech.org/classes",
                 paid: true,
                 priceLabel: cls ? classPriceLabel(cls) : CLASS_PRICE_LABEL,
+                seatsConfirmed: seatsConfirmed ?? undefined,
+                capacity: cls?.capacity,
               });
               await supabaseAdmin
                 .from("class_registrations")
