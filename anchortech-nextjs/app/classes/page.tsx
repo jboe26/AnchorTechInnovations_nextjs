@@ -230,11 +230,11 @@ export default function Classes() {
               Senior living communities
             </h3>
             <p className="mt-3 font-[family-name:var(--font-montserrat)] text-4xl font-extrabold tracking-tight text-text">
-              $100 <span className="text-lg font-bold text-text/60">flat</span>
+              First session free
             </p>
             <p className="mt-3 leading-relaxed text-text/80">
-              One flat rate per session, paid by the community. The first
-              session is free, and there is never a cost to residents.
+              Sessions are arranged with each community directly, and there
+              is never a cost to residents.
             </p>
           </div>
         </div>
