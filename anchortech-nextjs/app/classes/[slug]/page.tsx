@@ -6,6 +6,7 @@ import {
   scheduledClasses,
   getScheduledClass,
   directionsUrl,
+  classPriceLabel,
 } from "@/lib/data/classes";
 
 export function generateStaticParams() {
@@ -22,7 +23,7 @@ export async function generateMetadata({
   if (!cls) return { title: "Class not found" };
   return {
     title: `${cls.title} — Technology Classes`,
-    description: `${cls.title} at ${cls.venue}, ${cls.dateLabel}, ${cls.timeLabel}. First class free, then $15. Register online in under a minute.`,
+    description: `${cls.title} at ${cls.venue}, ${cls.dateLabel}, ${cls.timeLabel}. First class free, then ${classPriceLabel(cls)}. Register online in under a minute.`,
   };
 }
 
@@ -75,7 +76,7 @@ export default async function ClassDetail({
               seats, so everyone gets help.
             </p>
             <span className="mt-5 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-bold tracking-wide text-primary">
-              FIRST CLASS FREE · THEN $15
+              FIRST CLASS FREE · THEN {classPriceLabel(cls)}
             </span>
           </div>
 

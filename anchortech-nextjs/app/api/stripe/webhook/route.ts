@@ -4,7 +4,12 @@ import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { sendDeliveryEmail, sendClassConfirmationEmail } from "@/lib/email";
-import { getScheduledClass, directionsUrl } from "@/lib/data/classes";
+import {
+  getScheduledClass,
+  directionsUrl,
+  classPriceLabel,
+  CLASS_PRICE_LABEL,
+} from "@/lib/data/classes";
 
 export async function POST(request: NextRequest) {
   // Must read the raw body -- constructEvent needs the exact bytes Stripe
@@ -70,6 +75,7 @@ export async function POST(request: NextRequest) {
                 address: cls?.address ?? "",
                 directions: cls ? directionsUrl(cls) : "https://anchortech.org/classes",
                 paid: true,
+                priceLabel: cls ? classPriceLabel(cls) : CLASS_PRICE_LABEL,
               });
               await supabaseAdmin
                 .from("class_registrations")

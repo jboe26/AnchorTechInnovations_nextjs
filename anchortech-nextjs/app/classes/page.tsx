@@ -2,7 +2,11 @@ import Link from "next/link";
 import Section from "@/components/home/Section";
 import CTABanner from "@/components/home/CTABanner";
 import TopicRequestForm from "@/components/classes/TopicRequestForm";
-import { classTopics, scheduledClasses } from "@/lib/data/classes";
+import {
+  classTopics,
+  scheduledClasses,
+  classPriceLabel,
+} from "@/lib/data/classes";
 import { breadcrumbSchema } from "@/lib/breadcrumb-schema";
 
 const breadcrumbs = breadcrumbSchema([
@@ -13,19 +17,72 @@ const breadcrumbs = breadcrumbSchema([
 export const metadata = {
   title: "Technology Classes",
   description:
-    "Friendly, hands-on technology classes for adults at community centers and libraries across the Carolinas. Your first class is free, then $15. Register online in under a minute.",
+    "Friendly, hands-on technology classes for adults at community centers and libraries across the Carolinas. Your first class is free, then $10. Register online in under a minute.",
   openGraph: {
     title: "Technology Classes | AnchorTech Innovations",
     description:
-      "Friendly, hands-on technology classes for adults. First class free, then $15. Bring your phone or tablet and your questions.",
+      "Friendly, hands-on technology classes for adults. First class free, then $10. Bring your phone or tablet and your questions.",
     url: "https://anchortech.org/classes",
   },
   twitter: {
     title: "Technology Classes | AnchorTech Innovations",
     description:
-      "Friendly, hands-on technology classes for adults. First class free, then $15.",
+      "Friendly, hands-on technology classes for adults. First class free, then $10.",
   },
 };
+
+const glanceItems = [
+  { big: "1 hour", small: "Start to finish, no homework" },
+  { big: "20 seats max", small: "Small enough that everyone gets help" },
+  { big: "Your own device", small: "You learn on the phone or tablet you use every day" },
+  { big: "Free to host", small: "No cost and no contract for centers" },
+];
+
+const hourParts = [
+  {
+    minutes: "10 min",
+    title: "The short version",
+    text: "What the class covers and why it matters, in plain language, before anyone touches a button.",
+  },
+  {
+    minutes: "25 min",
+    title: "Guided hands-on",
+    text: "I walk you through it, step by step, on your own phone or tablet. Nobody gets left behind.",
+  },
+  {
+    minutes: "15 min",
+    title: "Try it yourself",
+    text: "You practice with help right there, so it sticks after you get home.",
+  },
+  {
+    minutes: "10 min",
+    title: "Questions",
+    text: "The questions you have been saving up, answered on the spot.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do I need to bring anything?",
+    a: "Your phone or tablet and any questions you have been saving up. I bring everything else: the lesson, printed handouts, and take home checklist cards.",
+  },
+  {
+    q: "I am not good with technology. Will I keep up?",
+    a: "Yes. These classes are built for beginners, in plain language, at a pace where nobody gets left behind. If you can make a phone call, you can take a class.",
+  },
+  {
+    q: "How does the free first class work?",
+    a: "Your first class with AnchorTech is free. Register with your name and email and the free class is applied automatically when you sign up. No card and no payment needed. After that, classes are $10 each, paid through a secure link at registration.",
+  },
+  {
+    q: "What happens if a class does not fill up?",
+    a: "A class runs once 5 or more people are registered. If fewer sign up, it rolls to the next date and everyone registered hears from me directly.",
+  },
+  {
+    q: "Can my center or group host a class?",
+    a: "Yes. Hosting costs your organization nothing and there is no contract. The first session for a new partner is free, so you can gauge interest before scheduling more. I handle registration. Email joshboepple@anchortech.org to set it up.",
+  },
+];
 
 export default function Classes() {
   return (
@@ -50,7 +107,23 @@ export default function Classes() {
         </div>
       </section>
 
-      <Section id="upcoming" index={1} label="upcoming classes">
+      <Section id="glance" index={1} label="at a glance">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {glanceItems.map((item) => (
+            <div
+              key={item.big}
+              className="rounded-md border border-muted/30 bg-white p-6"
+            >
+              <p className="font-[family-name:var(--font-montserrat)] text-2xl font-extrabold tracking-tight text-text">
+                {item.big}
+              </p>
+              <p className="mt-2 leading-relaxed text-text/70">{item.small}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="upcoming" index={2} label="upcoming classes">
         <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight text-text">
           Upcoming classes
         </h2>
@@ -81,7 +154,7 @@ export default function Classes() {
                     {c.dateLabel} · {c.timeLabel}
                   </p>
                   <span className="mt-3 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-bold tracking-wide text-primary">
-                    FIRST CLASS FREE · THEN $15
+                    FIRST CLASS FREE · THEN {classPriceLabel(c)}
                   </span>
                 </div>
                 <Link
@@ -94,21 +167,85 @@ export default function Classes() {
             ))}
           </div>
         )}
+      </Section>
 
-        <div className="mt-12 rounded-md bg-surface p-6">
-          <h3 className="font-[family-name:var(--font-montserrat)] text-xl font-bold text-text">
-            How the free first class works
-          </h3>
-          <p className="mt-2 leading-relaxed text-text/80">
-            Your first class with AnchorTech is free. Just register below and
-            the free class is applied automatically when you sign up, no card
-            and no payment needed. After that, classes are $15 each, paid
-            through a secure link at registration.
-          </p>
+      <Section id="how" index={3} label="how a class runs" bg="dark">
+        <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight">
+          One hour, four parts
+        </h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-surface/80">
+          Every class runs the same way, so you always know what to expect.
+          Most of the hour is spent with your device in your hands, not
+          watching slides.
+        </p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {hourParts.map((part) => (
+            <div key={part.title} className="rounded-md bg-white/[0.05] p-6">
+              <p className="font-mono text-sm tracking-wide text-accent">
+                {part.minutes}
+              </p>
+              <h3 className="mt-2 font-[family-name:var(--font-montserrat)] text-xl font-bold text-surface">
+                {part.title}
+              </h3>
+              <p className="mt-2 leading-relaxed text-surface/80">
+                {part.text}
+              </p>
+            </div>
+          ))}
         </div>
       </Section>
 
-      <Section id="topics" index={2} label="class topics" bg="dark">
+      <Section id="pricing" index={4} label="pricing">
+        <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight text-text">
+          Simple pricing
+        </h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="rounded-md border border-muted/30 border-t-4 border-t-accent bg-white p-6">
+            <h3 className="font-[family-name:var(--font-montserrat)] text-xl font-bold text-text">
+              Your first class
+            </h3>
+            <p className="mt-3 font-[family-name:var(--font-montserrat)] text-4xl font-extrabold tracking-tight text-text">
+              Free
+            </p>
+            <p className="mt-3 leading-relaxed text-text/80">
+              Every new attendee starts free. Register with your name and
+              email and the free class is applied automatically. No card, no
+              payment, no catch.
+            </p>
+          </div>
+          <div className="rounded-md border border-muted/30 border-t-4 border-t-primary bg-white p-6">
+            <h3 className="font-[family-name:var(--font-montserrat)] text-xl font-bold text-text">
+              Every class after
+            </h3>
+            <p className="mt-3 font-[family-name:var(--font-montserrat)] text-4xl font-extrabold tracking-tight text-text">
+              $10
+            </p>
+            <p className="mt-3 leading-relaxed text-text/80">
+              Paid through a secure link when you register. That is the whole
+              price: no upsells, no materials fee, nothing at the door.
+            </p>
+          </div>
+          <div className="rounded-md border border-muted/30 border-t-4 border-t-primary bg-white p-6">
+            <h3 className="font-[family-name:var(--font-montserrat)] text-xl font-bold text-text">
+              Senior living communities
+            </h3>
+            <p className="mt-3 font-[family-name:var(--font-montserrat)] text-4xl font-extrabold tracking-tight text-text">
+              $100 <span className="text-lg font-bold text-text/60">flat</span>
+            </p>
+            <p className="mt-3 leading-relaxed text-text/80">
+              One flat rate per session, paid by the community. The first
+              session is free, and there is never a cost to residents.
+            </p>
+          </div>
+        </div>
+        <p className="mt-6 max-w-2xl leading-relaxed text-text/70">
+          A class runs once 5 or more people are registered. If fewer sign
+          up, it rolls to the next date and everyone registered hears from me
+          directly.
+        </p>
+      </Section>
+
+      <Section id="topics" index={5} label="class topics" bg="dark">
         <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight">
           What gets taught
         </h2>
@@ -123,6 +260,17 @@ export default function Classes() {
                 {t.title}
               </h3>
               <p className="mt-2 leading-relaxed text-surface/80">{t.blurb}</p>
+              <ul className="mt-4 space-y-2 leading-relaxed text-surface/80">
+                {t.learn.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
           <div className="rounded-md bg-accent p-6">
@@ -137,7 +285,49 @@ export default function Classes() {
         </div>
       </Section>
 
-      <Section id="request" index={3} label="request a topic">
+      <Section id="centers" index={6} label="for centers">
+        <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight text-text">
+          Hosting a class costs your center nothing
+        </h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-text/70">
+          No cost to your organization and no contract. The first session for
+          a new partner is free, so you can gauge interest before scheduling
+          more. I handle registration and bring the lesson, printed handouts,
+          and take home checklist cards. Attendees bring their own phone or
+          tablet and learn on the device they use every day.
+        </p>
+        <p className="mt-4 max-w-2xl leading-relaxed text-text/70">
+          To set up a first session, email me at{" "}
+          <a
+            href="mailto:joshboepple@anchortech.org"
+            className="font-bold text-primary underline"
+          >
+            joshboepple@anchortech.org
+          </a>{" "}
+          or call (803) 331-0716.
+        </p>
+      </Section>
+
+      <Section id="faq" index={7} label="questions">
+        <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight text-text">
+          Common questions
+        </h2>
+        <div className="mt-8 max-w-3xl space-y-4">
+          {faqs.map((f) => (
+            <details
+              key={f.q}
+              className="rounded-md border border-muted/30 bg-white p-6"
+            >
+              <summary className="cursor-pointer font-[family-name:var(--font-montserrat)] text-lg font-bold text-text">
+                {f.q}
+              </summary>
+              <p className="mt-3 leading-relaxed text-text/80">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="request" index={8} label="request a topic">
         <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight text-text">
           Do not see the topic you want?
         </h2>
