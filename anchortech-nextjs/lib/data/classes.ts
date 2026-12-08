@@ -103,4 +103,3 @@ export function classPriceLabel(cls: ScheduledClass) {
 export function classPaymentLink(cls: ScheduledClass) {
   return cls.paymentLink ?? DEFAULT_CLASS_PAYMENT_LINK;
 }
-
