@@ -64,49 +64,49 @@ export default function Navbar() {
         </button>
       </div>
 
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div className="md:hidden flex flex-col items-center gap-4 pb-4">
-            <Link href="/" className={linkClass} onClick={() => setIsOpen(false)}>
-              Home
-            </Link>
-            <Link
-              href="/about"
-              className={linkClass}
-              onClick={() => setIsOpen(false)}
-            >
-              About
-            </Link>
-            <Link
-              href="/pricing"
-              className={linkClass}
-              onClick={() => setIsOpen(false)}
-            >
-              Pricing
-            </Link>
-            <Link
-              href="/classes"
-              className={linkClass}
-              onClick={() => setIsOpen(false)}
-            >
-              Classes
-            </Link>
-            <Link
-              href="/products"
-              className={linkClass}
-              onClick={() => setIsOpen(false)}
-            >
-              Products
-            </Link>
-            <Link
-              href="/contact"
-              className={linkClass}
-              onClick={() => setIsOpen(false)}
-            >
-              Contact
-            </Link>
-          </div>
-        )}
-      </nav>
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div className="md:hidden flex flex-col items-center gap-4 pb-4">
+          <Link href="/" className={linkClass} onClick={() => setIsOpen(false)}>
+            Home
+          </Link>
+          <Link
+            href="/about"
+            className={linkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            About
+          </Link>
+          <Link
+            href="/pricing"
+            className={linkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Pricing
+          </Link>
+          <Link
+            href="/classes"
+            className={linkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Classes
+          </Link>
+          <Link
+            href="/products"
+            className={linkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Products
+          </Link>
+          <Link
+            href="/contact"
+            className={linkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Contact
+          </Link>
+        </div>
+      )}
+    </nav>
   );
 }
