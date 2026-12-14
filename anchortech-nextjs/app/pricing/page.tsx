@@ -3,6 +3,7 @@ import PricingContent from "@/components/home/PricingContent";
 import PayingForIt from "@/components/home/PayingForIt";
 import CTABanner from "@/components/home/CTABanner";
 import PricingInquiryForm from "@/components/home/PricingInquiryForm";
+import FinderCard from "@/components/pricing/FinderCard";
 import OfferBar from "@/components/OfferBar";
 import { tiers, supportPlans } from "@/lib/data/pricing";
 import { breadcrumbSchema } from "@/lib/breadcrumb-schema";
@@ -130,6 +131,8 @@ export default function Pricing() {
         </div>
       </section>
 
+           <FinderCard />
+      
       <Section id="pricing" index={1} label="pricing" bg="light">
         <PricingContent />
       </Section>
