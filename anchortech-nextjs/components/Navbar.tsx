@@ -15,7 +15,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-[family-name:var(--font-montserrat)] font-bold tracking-tight text-surface transition hover:opacity-80"
+          className="flex items-center gap-2.5 font-[family-name:var(--font-montserrat)] font-black uppercase tracking-wide text-surface transition hover:opacity-80"
         >
           <Image
             src="/logo-icon-white.png"
@@ -24,7 +24,9 @@ export default function Navbar() {
             height={28}
             className="h-7 w-7"
           />
-          AnchorTech Innovations
+          <span>
+            Anchor<span className="text-accent-on-dark">Tech</span> Innovations
+          </span>
         </Link>
 
         {/* Desktop Menu */}
