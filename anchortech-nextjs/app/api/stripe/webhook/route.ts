@@ -3,7 +3,13 @@ import crypto from "node:crypto";
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { sendDeliveryEmail, sendClassConfirmationEmail } from "@/lib/email";
+import {
+    sendDeliveryEmail,
+    sendClassConfirmationEmail,
+    sendGiftCardEmail,
+    sendGiftSoldNoticeEmail,
+} from "@/lib/email";
+import { getGiftOption } from "@/lib/data/gifts";
 import {
   getScheduledClass,
   directionsUrl,
@@ -39,10 +45,62 @@ export async function POST(request: NextRequest) {
       .maybeSingle();
 
     if (lookupError || !purchase) {
-      // Not a storefront purchase. It may be a class registration paid
-      // through the class payment link, which carries the registration
-      // id as client_reference_id.
-      const registrationId = session.client_reference_id;
+            // Not a storefront purchase. It may be a gift card purchase, which
+            // carries metadata kind = "gift" and the gift_cards row id.
+            if (session.metadata?.kind === "gift" && session.metadata.gift_id) {
+                      const { data: giftRow } = await supabaseAdmin
+                        .from("gift_cards")
+                        .select("*")
+                        .eq("id", session.metadata.gift_id)
+                        .maybeSingle();
+
+                      if (giftRow) {
+                                  // Conditional on pending so a retried event cannot resend the gift
+                        // email; only the first delivery updates anything.
+                                  const { data: updatedGift } = await supabaseAdmin
+                                   .from("gift_cards")
+                                    .update({ status: "paid" })
+                                    .eq("id", giftRow.id)
+                                    .eq("status", "pending")
+                                    .select()
+                                    .maybeSingle();
+
+                                  if (updatedGift) {
+                                                const option = getGiftOption(giftRow.gift_id);
+                                                try {
+                                                                await sendGiftCardEmail({
+                                                                                  to: giftRow.recipient_email,
+                                                                                  recipientName: giftRow.recipient_name,
+                                                                                  buyerName: giftRow.buyer_name,
+                                                                                  giftName: giftRow.gift_name,
+                                                                                  redeemLine: option?.redeemLine ?? "Good for the gift named above with Josh Boepple at AnchorTech Innovations.",
+                                                                                  code: giftRow.code,
+                                                                                  note: giftRow.note,
+                                                                });
+                                                                await supabaseAdmin
+                                                                  .from("gift_cards")
+                                                                  .update({ email_sent: true })
+                                                                  .eq("id", giftRow.id);
+                                                                await sendGiftSoldNoticeEmail({
+                                                                                  buyerName: giftRow.buyer_name,
+                                                                                  buyerEmail: giftRow.buyer_email,
+                                                                                  recipientName: giftRow.recipient_name,
+                                                                                  recipientEmail: giftRow.recipient_email,
+                                                                                  giftName: giftRow.gift_name,
+                                                                                  priceLabel: "$" + (giftRow.amount_cents / 100).toFixed(2).replace(/\.00$/, ""),
+                                                                                  code: giftRow.code,
+                                                                });
+                                                } catch (err) {
+                                                                console.error("Failed to send gift card email:", err);
+                                                }
+                                  }
+                      }
+                      return NextResponse.json({ received: true });
+            }
+
+            // It may be a class registration paid through the class payment
+            // link, which carries the registration id as client_reference_id.
+            const registrationId = session.client_reference_id;
       if (registrationId) {
         const { data: registration } = await supabaseAdmin
           .from("class_registrations")
@@ -147,3 +205,4 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({ received: true });
 }
+

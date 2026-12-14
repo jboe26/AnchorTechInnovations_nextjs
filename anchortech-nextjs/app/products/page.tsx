@@ -1,5 +1,6 @@
 import Section from "@/components/home/Section";
 import ProductCard from "@/components/products/ProductCard";
+import GiftCard from "@/components/products/GiftCard";
 import { getActiveProducts } from "@/lib/products";
 import { breadcrumbSchema } from "@/lib/breadcrumb-schema";
 
@@ -54,6 +55,8 @@ export default async function ProductsPage() {
         </div>
       </section>
 
+           <GiftCard />
+      
       <Section id="catalog" index={1} label="products" bg="light">
         {products.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

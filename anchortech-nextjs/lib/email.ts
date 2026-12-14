@@ -259,3 +259,72 @@ Josh Boepple
 AnchorTech Innovations`,
   });
 }
+
+export async function sendGiftCardEmail({
+    to,
+    recipientName,
+    buyerName,
+    giftName,
+    redeemLine,
+    code,
+    note,
+}: {
+    to: string;
+    recipientName: string;
+    buyerName: string;
+    giftName: string;
+    redeemLine: string;
+    code: string;
+    note?: string | null;
+}) {
+    const noteBlock = note ? `\nA note from ${buyerName}:\n"${note}"\n` : "";
+    await resend.emails.send({
+          from: "Josh Boepple <joshboepple@anchortech.org>",
+          to,
+          subject: `${buyerName} sent you a gift: ${giftName}`,
+          text: `Hi ${recipientName},
+
+          ${buyerName} sent you a gift from AnchorTech Innovations: ${giftName}.
+          ${noteBlock}
+          ${redeemLine}
+
+          Your gift code is: ${code}
+
+          To use it, just email me at joshboepple@anchortech.org or call (803) 331-0716, give me the code, and we will set a time that works for you. No account, no app, nothing to install, and the code does not expire.
+
+          Josh Boepple
+          AnchorTech Innovations`,
+    });
+}
+
+export async function sendGiftSoldNoticeEmail({
+    buyerName,
+    buyerEmail,
+    recipientName,
+    recipientEmail,
+    giftName,
+    priceLabel,
+    code,
+}: {
+    buyerName: string;
+    buyerEmail: string;
+    recipientName: string;
+    recipientEmail: string;
+    giftName: string;
+    priceLabel: string;
+    code: string;
+}) {
+    await resend.emails.send({
+          from: "AnchorTech Innovations <joshboepple@anchortech.org>",
+          to: "joshboepple@anchortech.org",
+          subject: `Gift sold: ${giftName} (${priceLabel})`,
+          text: `A gift card was bought on anchortech.org/gift.
+
+          Gift: ${giftName} (${priceLabel})
+          Code: ${code}
+          Buyer: ${buyerName} <${buyerEmail}>
+          Recipient: ${recipientName} <${recipientEmail}>
+
+          The gift email has been sent to the recipient. When they redeem, the code is the reference. Mark it redeemed in the gift_cards table.`,
+    });
+}
