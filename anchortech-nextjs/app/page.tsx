@@ -1,5 +1,6 @@
 import Hero from "@/components/home/Hero";
 import CheckupCard from "@/components/home/CheckupCard";
+import SampleCard from "@/components/home/SampleCard";
 import WhyWorkTogether from "@/components/home/WhyWorkTogether";
 import Services from "@/components/home/Services";
 import Process from "@/components/home/Process";
@@ -15,6 +16,7 @@ export default function Home() {
       <OfferBar href="/pricing" label="See pricing" />
       <Hero />
       <CheckupCard />
+      <SampleCard />
       <WhyWorkTogether />
       <Services />
       <Process />
