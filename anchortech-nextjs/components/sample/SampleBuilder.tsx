@@ -224,14 +224,22 @@ export default function SampleBuilder() {
               <li>I reply within one business day and build the real sample.</li>
               <li>You get a private link to look it over. Like it or not, it costs you nothing.</li>
             </ol>
-            <a
-              href={`mailto:joshboepple@anchortech.org?subject=${encodeURIComponent("Build my real sample homepage: " + shownName)}`}
-              className="mt-4 inline-block rounded-md bg-accent px-6 py-3 font-semibold text-white transition hover:opacity-90"
-            >
-              Have me build the real one
-            </a>
           </div>
         </div>
+      </div>
+
+      <div className="mt-10 rounded-xl bg-surface-dark px-6 py-10 text-center text-surface sm:px-8">
+        <p className="text-2xl font-extrabold tracking-tight">Ready when you are.</p>
+        <p className="mx-auto mt-2 max-w-xl text-surface/80">
+          The sketch above is yours to play with. When you want the real
+          sample, hand-built for your business, it starts with one email.
+        </p>
+        <a
+          href={`mailto:joshboepple@anchortech.org?subject=${encodeURIComponent("Build my real sample homepage: " + shownName)}`}
+          className="mt-5 inline-block rounded-md bg-accent px-6 py-3 font-semibold text-white transition hover:opacity-90"
+        >
+          Have me build the real one
+        </a>
       </div>
     </div>
   );
