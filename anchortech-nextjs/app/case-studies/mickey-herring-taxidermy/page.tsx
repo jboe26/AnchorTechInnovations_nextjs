@@ -59,6 +59,18 @@ const results = [
   { number: "#1", label: "Top-ranked taxidermist in his area" },
   { number: "3", label: "Full rebuilds: HTML/CSS, React, Next.js" },
   { number: "Ongoing", label: "Improved continuously since day one" },
+  {
+    number: "27",
+    label: "Phone calls from Google in October 2026, up 237% from September",
+  },
+  {
+    number: "201",
+    label: "People found him in search in October, double September",
+  },
+  {
+    number: "52",
+    label: "Asked Google for directions in October, up 44%",
+  },
 ];
 
 const caseStudySchema = {
@@ -186,7 +198,10 @@ export default function MickeyHerringCaseStudy() {
         <p className="mt-3 max-w-2xl leading-relaxed text-text/70">
           The site went from a plain HTML class project to a full
           Next.js build with a price list, gallery, and reviews, rebuilt
-          twice and improved continuously along the way.
+          twice and improved continuously along the way. The refreshed
+          site and verified Google profile went live on October 22,
+          2026, and the October Google report below covers roughly the
+          first week and a half, compared with September 2026.
         </p>
 
         <div className="mt-10 grid gap-8 rounded-lg border border-muted/30 bg-white p-8 sm:grid-cols-3">
