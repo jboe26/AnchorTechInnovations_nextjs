@@ -2,11 +2,8 @@ import Link from "next/link";
 import Section from "@/components/home/Section";
 import CTABanner from "@/components/home/CTABanner";
 import TopicRequestForm from "@/components/classes/TopicRequestForm";
-import {
-  classTopics,
-  scheduledClasses,
-  classPriceLabel,
-} from "@/lib/data/classes";
+import { classTopics, classPriceLabel } from "@/lib/data/classes";
+import { getScheduledClasses } from "@/lib/data/classes-db";
 import { breadcrumbSchema } from "@/lib/breadcrumb-schema";
 
 const breadcrumbs = breadcrumbSchema([
@@ -84,7 +81,12 @@ const faqs = [
   },
 ];
 
-export default function Classes() {
+// The class list comes from the database on every request, so a newly
+// booked class appears here the moment its row is added.
+export const dynamic = "force-dynamic";
+
+export default async function Classes() {
+  const scheduledClasses = await getScheduledClasses();
   return (
     <main>
       <script
