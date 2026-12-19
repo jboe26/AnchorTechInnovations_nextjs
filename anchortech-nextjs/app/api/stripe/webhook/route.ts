@@ -11,11 +11,11 @@ import {
 } from "@/lib/email";
 import { getGiftOption } from "@/lib/data/gifts";
 import {
-  getScheduledClass,
   directionsUrl,
   classPriceLabel,
   CLASS_PRICE_LABEL,
 } from "@/lib/data/classes";
+import { getScheduledClass } from "@/lib/data/classes-db";
 
 export async function POST(request: NextRequest) {
   // Must read the raw body -- constructEvent needs the exact bytes Stripe
@@ -120,7 +120,7 @@ export async function POST(request: NextRequest) {
             .maybeSingle();
 
           if (updatedRegistration) {
-            const cls = getScheduledClass(registration.class_slug);
+            const cls = await getScheduledClass(registration.class_slug);
             const { count: seatsConfirmed } = await supabaseAdmin
               .from("class_registrations")
               .select("id", { count: "exact", head: true })
