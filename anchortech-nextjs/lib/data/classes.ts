@@ -1,9 +1,11 @@
-// Technology classes: the topic menu and the scheduled class list.
+// Technology classes: the topic menu, the shared types, and the pricing
+// defaults.
 //
-// Scheduled classes live here, edited by hand when a partner books one.
-// Each entry becomes a card on /classes and a detail page at
-// /classes/<slug> with its own register form. Registrations themselves
-// are stored in Supabase (class_registrations), never in this file.
+// Scheduled classes themselves live in the public.classes table, read
+// through lib/data/classes-db.ts; adding a class is adding a row. Each
+// row becomes a card on /classes and a detail page at /classes/<slug>
+// with its own register form. Registrations are stored in Supabase
+// (class_registrations).
 
 export type ClassTopic = {
   title: string;
@@ -74,44 +76,21 @@ export type ScheduledClass = {
   paymentLink?: string;
 };
 
-// Booked classes, soonest first. Empty until the first partner schedules.
-export const scheduledClasses: ScheduledClass[] = [
-  {
-    slug: "your-phone-made-simple-belle-johnston",
-    title: "Your Phone, Made Simple",
-    description:
-      "The everyday things your phone can do that nobody showed you: settings, apps, photos, messages, and making it behave the way you want.",
-    learn: [
-      "The settings that matter, in plain language",
-      "Sending photos and messages without the struggle",
-      "Making text bigger and your phone easier to read",
-    ],
-    venue: "Belle Johnston Community Center",
-    address: "1000 Johnston Drive, Pineville, NC 28134",
-    dateISO: "2027-01-04",
-    dateLabel: "Monday, January 4, 2027",
-    timeLabel: "5:00 PM to 6:00 PM",
-    capacity: 20,
-    priceLabel: "$5",
-    paymentLink: "https://buy.stripe.com/cNifZjclzeqB3UT9yf2Ji0o",
-  },
-];
-
-export function getScheduledClass(slug: string) {
-  return scheduledClasses.find((c) => c.slug === slug);
-}
+// Booked classes live in the public.classes table. Read them with
+// getScheduledClasses / getScheduledClass in lib/data/classes-db.ts.
 
 export function directionsUrl(c: ScheduledClass) {
   const q = encodeURIComponent(`${c.venue}, ${c.address}`);
   return `https://www.google.com/maps/search/?api=1&query=${q}`;
 }
 
-// The standard class price and the shared Stripe payment link used for
-// paid registrations. The register API adds the registrant's email and
-// registration id to the link per signup. A class with its own price
-// (Belle Johnston, $5) sets priceLabel and paymentLink on its entry
-// instead. The old STRIPE_CLASS_PAYMENT_LINK env var is retired; the
-// link lives here now and the env var can be deleted in Netlify.
+// The standard class price and the shared Stripe payment link. Each row
+// in the classes table carries its own priceLabel and paymentLink (the
+// standard ones below, or a center's own, like Belle Johnston at $5);
+// these constants remain as the fallback for the payment reminder route
+// when a registration's class has passed or been cancelled. The old
+// STRIPE_CLASS_PAYMENT_LINK env var is retired and can be deleted in
+// Netlify.
 export const CLASS_PRICE_LABEL = "$10";
 export const DEFAULT_CLASS_PAYMENT_LINK =
   "https://buy.stripe.com/14A5kF5Xb4Q1gHF25N2Ji0n";
