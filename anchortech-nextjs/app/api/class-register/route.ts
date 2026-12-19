@@ -5,11 +5,11 @@ import {
   sendClassPendingNoticeEmail,
 } from "@/lib/email";
 import {
-  getScheduledClass,
   directionsUrl,
   classPriceLabel,
   classPaymentLink,
 } from "@/lib/data/classes";
+import { getScheduledClass } from "@/lib/data/classes-db";
 
 const RATE_LIMIT_WINDOW_MINUTES = 2;
 
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  const cls = getScheduledClass(classSlug);
+  const cls = await getScheduledClass(classSlug);
   if (!cls) {
     return NextResponse.json({ error: "That class is not open for registration." }, { status: 404 });
   }

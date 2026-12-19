@@ -2,12 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { sendClassPaymentReminderEmail } from "@/lib/email";
 import {
-  getScheduledClass,
   classPaymentLink,
   classPriceLabel,
   CLASS_PRICE_LABEL,
   DEFAULT_CLASS_PAYMENT_LINK,
 } from "@/lib/data/classes";
+import { getScheduledClass } from "@/lib/data/classes-db";
 
 // Sends one quiet reminder to people whose class registration is still
 // pending_payment a day later. Called daily by an external schedule with
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
 
   let sent = 0;
   for (const reg of pending ?? []) {
-    const cls = reg.class_slug ? getScheduledClass(reg.class_slug) : undefined;
+    const cls = reg.class_slug ? await getScheduledClass(reg.class_slug) : undefined;
     const paymentLink = (cls ? classPaymentLink(cls) : undefined) ?? defaultPaymentLink;
     if (!paymentLink) continue;
     const separator = paymentLink.includes("?") ? "&" : "?";
