@@ -2,16 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Section from "@/components/home/Section";
 import RegisterForm from "@/components/classes/RegisterForm";
-import {
-  scheduledClasses,
-  getScheduledClass,
-  directionsUrl,
-  classPriceLabel,
-} from "@/lib/data/classes";
+import { directionsUrl, classPriceLabel } from "@/lib/data/classes";
+import { getScheduledClass } from "@/lib/data/classes-db";
 
-export function generateStaticParams() {
-  return scheduledClasses.map((c) => ({ slug: c.slug }));
-}
+// Class pages are rendered per request from the database list, so a new
+// class gets its page as soon as its row exists.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -19,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const cls = getScheduledClass(slug);
+  const cls = await getScheduledClass(slug);
   if (!cls) return { title: "Class not found" };
   return {
     title: `${cls.title} — Technology Classes`,
@@ -33,7 +29,7 @@ export default async function ClassDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const cls = getScheduledClass(slug);
+  const cls = await getScheduledClass(slug);
   if (!cls) notFound();
 
   return (
