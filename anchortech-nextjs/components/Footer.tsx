@@ -14,6 +14,15 @@ export default function Footer() {
         joshboepple@anchortech.org
       </a>
 
+      <br />
+
+      <a
+        href="tel:+18033310716"
+        className="text-sm text-surface/80 hover:text-white transition mt-1 inline-block"
+      >
+        (803) 331-0716
+      </a>
+
       <div className="mt-3 flex justify-center gap-4">
         <Link
           href="/privacy"
