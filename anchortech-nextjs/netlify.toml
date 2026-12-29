@@ -10,3 +10,8 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+[[redirects]]
+  from = "/checklist"
+  to = "https://preview.anchortech.org/checklist-quick/"
+  status = 302
+  force = true
