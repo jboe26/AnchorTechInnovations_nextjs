@@ -4,7 +4,6 @@ import PayingForIt from "@/components/home/PayingForIt";
 import CTABanner from "@/components/home/CTABanner";
 import PricingInquiryForm from "@/components/home/PricingInquiryForm";
 import FinderCard from "@/components/pricing/FinderCard";
-import OfferBar from "@/components/OfferBar";
 import { tiers, supportPlans } from "@/lib/data/pricing";
 import { breadcrumbSchema } from "@/lib/breadcrumb-schema";
 
@@ -106,7 +105,6 @@ export default function Pricing() {
 
   return (
     <main>
-      <OfferBar href="/contact" label="Start your project" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema) }}
