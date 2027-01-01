@@ -12,8 +12,7 @@ export type PricingTier = {
 export const tiers: PricingTier[] = [
   {
     title: "Anchor Foundation",
-    price: "$596.25",
-    priceNote: "was $795 · 25% off through Dec 31",
+    price: "$795",
     cadence: "one-time",
     subtitle: "For those getting started",
     description:
@@ -24,13 +23,11 @@ export const tiers: PricingTier[] = [
       "Starter SEO setup",
       "1-month support + training",
       "Platform-flexible (WordPress, Squarespace, Wix, Shopify)",
-        "First year of AnchorCare free ($429 value)",
     ],
   },
   {
     title: "Anchor Growth",
-    price: "$1,496.25",
-    priceNote: "was $1,995 · 25% off through Dec 31",
+    price: "$1,995",
     cadence: "one-time",
     badge: "Most chosen",
     subtitle: "For those strengthening their identity",
@@ -44,13 +41,11 @@ export const tiers: PricingTier[] = [
       "2-month support + training",
       "Platform-flexible",
       "Google Business Profile setup included",
-        "First year of AnchorCare free ($429 value)",
     ],
   },
   {
     title: "Anchor Elevate",
-    price: "$2,246.25",
-    priceNote: "was $2,995 · 25% off through Dec 31",
+    price: "$2,995",
     cadence: "one-time",
     subtitle: "For those stepping into their full potential",
     description:
@@ -63,7 +58,6 @@ export const tiers: PricingTier[] = [
       "Analytics dashboard + insights",
       "4-month support included",
       "Platform-flexible",
-        "First year of AnchorCare free ($429 value)",
     ],
   },
   {
